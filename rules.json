@@ -1,0 +1,531 @@
+{
+  "gejala": [
+    {
+      "kode": "G01",
+      "nama": "Laptop tidak mau menyala sama sekali",
+      "kategori": "Power & Kelistrikan"
+    },
+    {
+      "kode": "G02",
+      "nama": "Lampu indikator power menyala tapi layar tetap gelap",
+      "kategori": "Power & Kelistrikan"
+    },
+    {
+      "kode": "G03",
+      "nama": "Muncul bunyi beep saat dinyalakan",
+      "kategori": "Power & Kelistrikan"
+    },
+    {
+      "kode": "G04",
+      "nama": "Laptop menyala tapi langsung mati",
+      "kategori": "Power & Kelistrikan"
+    },
+    {
+      "kode": "G05",
+      "nama": "Baterai tidak terisi saat di-charge",
+      "kategori": "Power & Kelistrikan"
+    },
+    {
+      "kode": "G19",
+      "nama": "Baterai cepat habis meski sudah full charge",
+      "kategori": "Power & Kelistrikan"
+    },
+    {
+      "kode": "G20",
+      "nama": "Charger tidak terdeteksi oleh laptop",
+      "kategori": "Power & Kelistrikan"
+    },
+    {
+      "kode": "G24",
+      "nama": "Muncul asap atau bau hangus dari body laptop",
+      "kategori": "Power & Kelistrikan"
+    },
+    {
+      "kode": "G06",
+      "nama": "Laptop cepat panas (overheat)",
+      "kategori": "Performa & Sistem"
+    },
+    {
+      "kode": "G07",
+      "nama": "Kipas berbunyi kencang/berisik terus-menerus",
+      "kategori": "Performa & Sistem"
+    },
+    {
+      "kode": "G12",
+      "nama": "Laptop sering hang/freeze mendadak",
+      "kategori": "Performa & Sistem"
+    },
+    {
+      "kode": "G13",
+      "nama": "Muncul blue screen (BSOD)",
+      "kategori": "Performa & Sistem"
+    },
+    {
+      "kode": "G14",
+      "nama": "Laptop restart sendiri secara tiba-tiba",
+      "kategori": "Performa & Sistem"
+    },
+    {
+      "kode": "G25",
+      "nama": "RAM terdeteksi normal tapi performa terasa sangat lambat",
+      "kategori": "Performa & Sistem"
+    },
+    {
+      "kode": "G08",
+      "nama": "Layar bergaris atau muncul blank putih",
+      "kategori": "Layar"
+    },
+    {
+      "kode": "G09",
+      "nama": "Muncul bercak/warna aneh (garis warna-warni) di layar",
+      "kategori": "Layar"
+    },
+    {
+      "kode": "G10",
+      "nama": "Keyboard tidak berfungsi sebagian atau seluruhnya",
+      "kategori": "Input"
+    },
+    {
+      "kode": "G11",
+      "nama": "Touchpad tidak responsif",
+      "kategori": "Input"
+    },
+    {
+      "kode": "G15",
+      "nama": "Suara dari speaker tidak keluar sama sekali",
+      "kategori": "Audio"
+    },
+    {
+      "kode": "G16",
+      "nama": "Muncul suara berdengung/pecah dari speaker",
+      "kategori": "Audio"
+    },
+    {
+      "kode": "G17",
+      "nama": "Port USB tidak mendeteksi perangkat yang dicolokkan",
+      "kategori": "Konektivitas"
+    },
+    {
+      "kode": "G18",
+      "nama": "WiFi tidak terdeteksi / tidak bisa connect",
+      "kategori": "Konektivitas"
+    },
+    {
+      "kode": "G21",
+      "nama": "Muncul pesan \"No Bootable Device\"",
+      "kategori": "Penyimpanan"
+    },
+    {
+      "kode": "G22",
+      "nama": "Proses booting sangat lama",
+      "kategori": "Penyimpanan"
+    },
+    {
+      "kode": "G23",
+      "nama": "File sering corrupt atau tiba-tiba hilang",
+      "kategori": "Penyimpanan"
+    }
+  ],
+  "fakta_antara": [
+    {
+      "kode": "F01",
+      "nama": "Indikasi sistem pendingin bermasalah"
+    },
+    {
+      "kode": "F02",
+      "nama": "Indikasi kerusakan berat pada komponen utama"
+    }
+  ],
+  "kerusakan": [
+    {
+      "kode": "K01",
+      "nama": "Kerusakan Adaptor / Charger",
+      "langkah": [
+        "Periksa kabel dan konektor charger dari kerusakan fisik.",
+        "Coba gunakan charger lain yang kompatibel.",
+        "Cek soket power (jack DC) pada laptop menggunakan multimeter.",
+        "Jika adaptor terbukti rusak, ganti dengan adaptor original atau yang sesuai spesifikasi."
+      ]
+    },
+    {
+      "kode": "K02",
+      "nama": "Kerusakan RAM",
+      "langkah": [
+        "Matikan laptop, lepas baterai dan charger, lalu buka penutup RAM.",
+        "Lepas RAM dan bersihkan pin/slot dengan penghapus karet dan kuas kering.",
+        "Pasang kembali RAM dengan benar atau pindahkan ke slot lain.",
+        "Uji satu per satu bila RAM lebih dari satu keping.",
+        "Jika bunyi beep tetap muncul, ganti RAM dengan yang baru."
+      ]
+    },
+    {
+      "kode": "K03",
+      "nama": "Kerusakan VGA / GPU",
+      "langkah": [
+        "Hindari penggunaan aplikasi berat sampai perbaikan dilakukan.",
+        "Bawa laptop ke teknisi untuk proses reflow atau reball chip GPU.",
+        "Jika kerusakan parah, pertimbangkan penggantian VGA/motherboard."
+      ]
+    },
+    {
+      "kode": "K04",
+      "nama": "Kerusakan Motherboard",
+      "langkah": [
+        "Segera matikan laptop dan jangan menyalakan paksa.",
+        "Bawa ke service center resmi untuk pengecekan jalur motherboard secara menyeluruh.",
+        "Ikuti rekomendasi teknisi, termasuk kemungkinan penggantian motherboard."
+      ]
+    },
+    {
+      "kode": "K05",
+      "nama": "Kerusakan Baterai (Soak/Aus)",
+      "langkah": [
+        "Lakukan kalibrasi baterai: charge penuh lalu discharge total.",
+        "Cek kesehatan baterai lewat aplikasi bawaan sistem operasi.",
+        "Jika kapasitas sudah jauh menurun (soak), ganti baterai dengan yang baru."
+      ]
+    },
+    {
+      "kode": "K06",
+      "nama": "Overheating / Sistem Pendingin Bermasalah",
+      "langkah": [
+        "Bersihkan kipas dan heatsink dari debu menggunakan kuas atau compressed air.",
+        "Ganti thermal paste pada prosesor.",
+        "Gunakan cooling pad saat pemakaian berat.",
+        "Pastikan ventilasi udara laptop tidak tertutup."
+      ]
+    },
+    {
+      "kode": "K07",
+      "nama": "Kerusakan Keyboard",
+      "langkah": [
+        "Bersihkan sela-sela tombol dari debu dan kotoran.",
+        "Periksa driver keyboard di Device Manager, lalu update/reinstall bila perlu.",
+        "Jika kerusakan bersifat fisik (kabel fleksibel putus, tombol patah), ganti keyboard."
+      ]
+    },
+    {
+      "kode": "K08",
+      "nama": "Kerusakan Touchpad",
+      "langkah": [
+        "Update atau reinstall driver touchpad.",
+        "Periksa pengaturan touchpad, pastikan tidak dinonaktifkan.",
+        "Bersihkan permukaan touchpad.",
+        "Jika masalah tetap ada, kemungkinan modul touchpad rusak dan perlu diganti."
+      ]
+    },
+    {
+      "kode": "K09",
+      "nama": "Sistem Operasi Bermasalah / Corrupt",
+      "langkah": [
+        "Jalankan pemindaian antivirus/malware.",
+        "Perbaiki file sistem dengan perintah sfc /scannow atau DISM.",
+        "Update driver yang bermasalah.",
+        "Jika masalah berlanjut, backup data lalu instal ulang sistem operasi."
+      ]
+    },
+    {
+      "kode": "K10",
+      "nama": "Kerusakan Hard Disk / SSD",
+      "langkah": [
+        "Segera backup data penting yang masih bisa diakses.",
+        "Cek kondisi storage dengan tools diagnostic (CrystalDiskInfo/CHKDSK).",
+        "Jika status storage buruk (bad sector tinggi), ganti dengan HDD/SSD baru."
+      ]
+    },
+    {
+      "kode": "K11",
+      "nama": "Kerusakan Speaker",
+      "langkah": [
+        "Periksa driver audio dan pastikan sudah update.",
+        "Cek pengaturan sound (output device & volume mixer).",
+        "Pastikan tidak ada aplikasi yang mem-block audio.",
+        "Jika suara tetap tidak keluar/pecah, kemungkinan speaker rusak secara fisik dan perlu diganti."
+      ]
+    },
+    {
+      "kode": "K12",
+      "nama": "Kerusakan Port USB",
+      "langkah": [
+        "Bersihkan port USB dari debu.",
+        "Update driver USB controller.",
+        "Coba perangkat di port lain untuk memastikan bukan masalah software.",
+        "Jika port lain berfungsi normal, port yang bermasalah kemungkinan rusak secara fisik."
+      ]
+    },
+    {
+      "kode": "K13",
+      "nama": "Kerusakan Wireless Card / WiFi",
+      "langkah": [
+        "Update driver wireless adapter.",
+        "Pastikan mode pesawat (airplane mode) tidak aktif.",
+        "Restart router dan coba koneksi ulang.",
+        "Jika WiFi tetap tidak terdeteksi di semua jaringan, kemungkinan modul wireless card rusak dan perlu diganti."
+      ]
+    },
+    {
+      "kode": "K14",
+      "nama": "Kerusakan Panel LCD",
+      "langkah": [
+        "Periksa kabel fleksibel (flex cable) yang menghubungkan LCD ke motherboard.",
+        "Jika kabel dalam kondisi baik, cek panel LCD dengan monitor eksternal.",
+        "Jika panel bermasalah, ganti panel LCD."
+      ]
+    },
+    {
+      "kode": "K15",
+      "nama": "Korsleting / Short Circuit",
+      "langkah": [
+        "Segera matikan laptop, cabut baterai dan charger.",
+        "Jangan menyalakan laptop kembali.",
+        "Bawa ke teknisi profesional untuk pengecekan jalur kelistrikan secara menyeluruh.",
+        "Ikuti rekomendasi teknisi untuk menghindari kerusakan lebih parah atau bahaya kebakaran."
+      ]
+    },
+    {
+      "kode": "K16",
+      "nama": "RAM Bermasalah / Performa Menurun",
+      "langkah": [
+        "Cek penggunaan RAM lewat Task Manager.",
+        "Tutup aplikasi yang tidak perlu saat startup.",
+        "Pertimbangkan menambah kapasitas RAM.",
+        "Jika performa tetap lambat, lakukan pengecekan fisik pada keping RAM."
+      ]
+    }
+  ],
+  "rules": [
+    {
+      "id": "R01",
+      "if": [
+        "G06",
+        "G07"
+      ],
+      "then": "F01",
+      "keterangan": "Panas berlebih + kipas berisik → indikasi sistem pendingin bermasalah",
+      "cf_pakar": 0.8
+    },
+    {
+      "id": "R02",
+      "if": [
+        "F01",
+        "G14"
+      ],
+      "then": "K06",
+      "keterangan": "Sistem pendingin bermasalah + restart sendiri → Overheating",
+      "cf_pakar": 0.85
+    },
+    {
+      "id": "R03",
+      "if": [
+        "G01",
+        "G02"
+      ],
+      "then": "F02",
+      "keterangan": "Tidak menyala + indikator power hidup tapi layar gelap → indikasi kerusakan berat",
+      "cf_pakar": 0.75
+    },
+    {
+      "id": "R04",
+      "if": [
+        "F02",
+        "G24"
+      ],
+      "then": "K04",
+      "keterangan": "Indikasi kerusakan berat + bau hangus → Kerusakan Motherboard",
+      "cf_pakar": 0.9
+    },
+    {
+      "id": "R05",
+      "if": [
+        "G01",
+        "G05",
+        "G20"
+      ],
+      "then": "K01",
+      "keterangan": "Tidak menyala + baterai tidak terisi + charger tidak terdeteksi → Kerusakan Adaptor/Charger",
+      "cf_pakar": 0.85
+    },
+    {
+      "id": "R06",
+      "if": [
+        "G03",
+        "G04"
+      ],
+      "then": "K02",
+      "keterangan": "Bunyi beep + langsung mati → Kerusakan RAM",
+      "cf_pakar": 0.8
+    },
+    {
+      "id": "R07",
+      "if": [
+        "G08",
+        "G09"
+      ],
+      "then": "K03",
+      "keterangan": "Layar bergaris + muncul bercak warna → Kerusakan VGA/GPU",
+      "cf_pakar": 0.85
+    },
+    {
+      "id": "R08",
+      "if": [
+        "G08"
+      ],
+      "then": "K14",
+      "keterangan": "Layar bergaris/blank putih → Kerusakan Panel LCD",
+      "cf_pakar": 0.6
+    },
+    {
+      "id": "R09",
+      "if": [
+        "G05",
+        "G19"
+      ],
+      "then": "K05",
+      "keterangan": "Baterai tidak terisi penuh + cepat habis → Kerusakan Baterai",
+      "cf_pakar": 0.75
+    },
+    {
+      "id": "R10",
+      "if": [
+        "G10"
+      ],
+      "then": "K07",
+      "keterangan": "Keyboard tidak berfungsi → Kerusakan Keyboard",
+      "cf_pakar": 0.85
+    },
+    {
+      "id": "R11",
+      "if": [
+        "G11"
+      ],
+      "then": "K08",
+      "keterangan": "Touchpad tidak responsif → Kerusakan Touchpad",
+      "cf_pakar": 0.85
+    },
+    {
+      "id": "R12",
+      "if": [
+        "G12",
+        "G13",
+        "G22"
+      ],
+      "then": "K09",
+      "keterangan": "Sering hang + BSOD + booting lama → Sistem Operasi Bermasalah",
+      "cf_pakar": 0.8
+    },
+    {
+      "id": "R13",
+      "if": [
+        "G21",
+        "G22",
+        "G23"
+      ],
+      "then": "K10",
+      "keterangan": "No bootable device + booting lama + file corrupt → Kerusakan Hard Disk/SSD",
+      "cf_pakar": 0.85
+    },
+    {
+      "id": "R14",
+      "if": [
+        "G15"
+      ],
+      "then": "K11",
+      "keterangan": "Suara tidak keluar → Kerusakan Speaker",
+      "cf_pakar": 0.7
+    },
+    {
+      "id": "R15",
+      "if": [
+        "G16"
+      ],
+      "then": "K11",
+      "keterangan": "Suara berdengung/pecah → Kerusakan Speaker",
+      "cf_pakar": 0.7
+    },
+    {
+      "id": "R16",
+      "if": [
+        "G17"
+      ],
+      "then": "K12",
+      "keterangan": "USB tidak terdeteksi → Kerusakan Port USB",
+      "cf_pakar": 0.8
+    },
+    {
+      "id": "R17",
+      "if": [
+        "G18"
+      ],
+      "then": "K13",
+      "keterangan": "WiFi tidak terdeteksi → Kerusakan Wireless Card",
+      "cf_pakar": 0.8
+    },
+    {
+      "id": "R18",
+      "if": [
+        "G24"
+      ],
+      "then": "K15",
+      "keterangan": "Muncul asap/bau hangus → Korsleting/Short Circuit",
+      "cf_pakar": 0.9
+    },
+    {
+      "id": "R19",
+      "if": [
+        "G25"
+      ],
+      "then": "K16",
+      "keterangan": "Performa lambat meski RAM terdeteksi normal → RAM Bermasalah/Performa Menurun",
+      "cf_pakar": 0.6
+    }
+  ],
+  "pilih_cepat": [
+    {
+      "label": "💀 Laptop Tidak Menyala",
+      "gejala": [
+        "G01",
+        "G05",
+        "G20"
+      ]
+    },
+    {
+      "label": "🔥 Cepat Panas / Kipas Berisik",
+      "gejala": [
+        "G06",
+        "G07",
+        "G14"
+      ]
+    },
+    {
+      "label": "🔌 Charger / Baterai Bermasalah",
+      "gejala": [
+        "G05",
+        "G19",
+        "G20"
+      ]
+    },
+    {
+      "label": "🖥️ Layar Bermasalah",
+      "gejala": [
+        "G08",
+        "G09"
+      ]
+    },
+    {
+      "label": "🐢 Lemot / Sering Hang",
+      "gejala": [
+        "G12",
+        "G13",
+        "G22",
+        "G25"
+      ]
+    },
+    {
+      "label": "🔇 Tidak Ada Suara",
+      "gejala": [
+        "G15",
+        "G16"
+      ]
+    }
+  ]
+}

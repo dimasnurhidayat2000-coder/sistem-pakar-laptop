@@ -1,0 +1,176 @@
+{
+  "artikel": [
+    {
+      "kode": "K01",
+      "judul": "Kerusakan Adaptor / Charger",
+      "penyebab_umum": "Kabel charger yang sering ditekuk/tertarik paksa, konektor longgar akibat sering dicolok-cabut, atau adaptor yang terkena lonjakan listrik.",
+      "solusi": "Periksa kabel dan konektor charger dari kerusakan fisik, coba gunakan charger lain yang kompatibel, dan cek soket power (jack DC) pada laptop menggunakan multimeter. Jika adaptor terbukti rusak, ganti dengan adaptor original atau yang sesuai spesifikasi."
+    },
+    {
+      "kode": "K02",
+      "judul": "Kerusakan RAM",
+      "penyebab_umum": "Debu menumpuk di slot RAM, oksidasi pada pin RAM, atau kualitas RAM yang menurun karena pemakaian jangka panjang.",
+      "solusi": "Lepas RAM, bersihkan pin/slot dengan penghapus karet dan kuas kering, lalu pasang kembali dengan benar. Coba pindahkan ke slot lain atau uji satu per satu bila RAM lebih dari satu keping. Jika bunyi beep tetap muncul, ganti RAM dengan yang baru."
+    },
+    {
+      "kode": "K03",
+      "judul": "Kerusakan VGA / GPU",
+      "penyebab_umum": "Panas berlebih dalam waktu lama yang merusak solder chip GPU, atau cacat produksi pada chip grafis (sering terjadi pada seri laptop tertentu).",
+      "solusi": "Bawa laptop ke teknisi untuk proses reflow atau reball chip GPU. Jika kerusakan parah, pertimbangkan penggantian VGA/motherboard. Hindari penggunaan aplikasi berat sampai perbaikan dilakukan agar kerusakan tidak melebar."
+    },
+    {
+      "kode": "K04",
+      "judul": "Kerusakan Motherboard",
+      "penyebab_umum": "Korsleting akibat cairan yang masuk ke body laptop, lonjakan listrik, atau komponen motherboard yang aus karena usia pakai.",
+      "solusi": "Segera bawa ke service center resmi untuk pengecekan jalur motherboard secara menyeluruh. Jangan mencoba menyalakan paksa laptop karena berisiko memperparah kerusakan komponen lain. Kemungkinan perlu penggantian motherboard."
+    },
+    {
+      "kode": "K05",
+      "judul": "Kerusakan Baterai (Soak/Aus)",
+      "penyebab_umum": "Siklus charge-discharge yang sudah sangat banyak, baterai dibiarkan kosong terlalu lama, atau sering digunakan sambil di-charge terus-menerus.",
+      "solusi": "Lakukan kalibrasi baterai (charge penuh lalu discharge total). Cek kesehatan baterai lewat aplikasi bawaan sistem operasi. Jika kapasitas sudah jauh menurun (soak), ganti baterai dengan yang baru."
+    },
+    {
+      "kode": "K06",
+      "judul": "Overheating / Sistem Pendingin Bermasalah",
+      "penyebab_umum": "Debu menumpuk di kipas dan heatsink, thermal paste mengering, atau ventilasi tertutup saat laptop digunakan di permukaan empuk (kasur, bantal).",
+      "solusi": "Bersihkan kipas dan heatsink dari debu menggunakan kuas atau compressed air, ganti thermal paste pada prosesor, dan gunakan cooling pad saat pemakaian berat. Pastikan ventilasi udara laptop tidak tertutup."
+    },
+    {
+      "kode": "K07",
+      "judul": "Kerusakan Keyboard",
+      "penyebab_umum": "Cairan tumpah ke keyboard, debu/kotoran menumpuk di sela tombol, atau kabel fleksibel keyboard yang longgar.",
+      "solusi": "Bersihkan sela-sela tombol dari debu dan kotoran, periksa driver keyboard di Device Manager dan update/reinstall bila perlu. Jika kerusakan bersifat fisik (kabel fleksibel putus, tombol patah), ganti keyboard."
+    },
+    {
+      "kode": "K08",
+      "judul": "Kerusakan Touchpad",
+      "penyebab_umum": "Driver touchpad yang corrupt/belum update, pengaturan sistem yang tidak sengaja menonaktifkan touchpad, atau kerusakan fisik pada modul touchpad.",
+      "solusi": "Update atau reinstall driver touchpad, periksa pengaturan touchpad (pastikan tidak dinonaktifkan), dan bersihkan permukaan touchpad. Jika masalah tetap ada, kemungkinan ada kerusakan fisik pada modul touchpad."
+    },
+    {
+      "kode": "K09",
+      "judul": "Sistem Operasi Bermasalah / Corrupt",
+      "penyebab_umum": "Infeksi malware/virus, file sistem yang corrupt akibat mati mendadak, atau terlalu banyak program berjalan otomatis saat startup.",
+      "solusi": "Jalankan pemindaian antivirus/malware, perbaiki file sistem dengan perintah sfc /scannow atau DISM, dan update driver yang bermasalah. Jika masalah berlanjut, lakukan instal ulang sistem operasi setelah backup data."
+    },
+    {
+      "kode": "K10",
+      "judul": "Kerusakan Hard Disk / SSD",
+      "penyebab_umum": "Usia pakai storage yang sudah lama, bad sector yang bertambah seiring waktu, atau guncangan fisik pada HDD saat sedang beroperasi.",
+      "solusi": "Segera backup data penting yang masih bisa diakses. Cek kondisi storage dengan tools diagnostic (CrystalDiskInfo/CHKDSK). Jika status storage buruk (bad sector tinggi), ganti dengan HDD/SSD baru."
+    },
+    {
+      "kode": "K11",
+      "judul": "Kerusakan Speaker",
+      "penyebab_umum": "Driver audio bermasalah, pengaturan output suara yang keliru, atau membran speaker yang rusak secara fisik.",
+      "solusi": "Periksa driver audio dan pastikan sudah update, cek pengaturan sound (output device & volume mixer), dan pastikan tidak ada aplikasi yang mem-block audio. Jika suara tetap tidak keluar/pecah, kemungkinan speaker rusak secara fisik dan perlu diganti."
+    },
+    {
+      "kode": "K12",
+      "judul": "Kerusakan Port USB",
+      "penyebab_umum": "Debu/kotoran masuk ke port USB, port sering dicolok-cabut dengan kasar, atau driver USB controller yang bermasalah.",
+      "solusi": "Bersihkan port USB dari debu, update driver USB controller, dan coba di port lain untuk memastikan bukan masalah software. Jika port lain berfungsi normal, port yang bermasalah kemungkinan rusak secara fisik."
+    },
+    {
+      "kode": "K13",
+      "judul": "Kerusakan Wireless Card / WiFi",
+      "penyebab_umum": "Driver wireless yang usang, modul wireless card yang longgar, atau kerusakan fisik pada antena WiFi internal.",
+      "solusi": "Update driver wireless adapter, pastikan mode pesawat (airplane mode) tidak aktif, dan restart router. Jika WiFi tetap tidak terdeteksi di semua jaringan, kemungkinan modul wireless card rusak dan perlu diganti."
+    },
+    {
+      "kode": "K14",
+      "judul": "Kerusakan Panel LCD",
+      "penyebab_umum": "Tekanan fisik pada layar, kabel fleksibel LCD yang longgar/rusak akibat laptop sering dibuka-tutup, atau panel LCD yang sudah aus.",
+      "solusi": "Periksa kabel fleksibel (flex cable) yang menghubungkan LCD ke motherboard, karena sering menjadi penyebab layar bergaris. Jika kabel dalam kondisi baik, kemungkinan panel LCD perlu diganti."
+    },
+    {
+      "kode": "K15",
+      "judul": "Korsleting / Short Circuit",
+      "penyebab_umum": "Cairan yang masuk ke komponen elektronik, komponen yang sudah termakan usia, atau kualitas adaptor/power supply yang buruk.",
+      "solusi": "Segera matikan laptop, cabut baterai dan charger, jangan dinyalakan kembali. Bawa ke teknisi profesional untuk pengecekan jalur kelistrikan secara menyeluruh guna menghindari kerusakan yang lebih parah atau bahaya kebakaran."
+    },
+    {
+      "kode": "K16",
+      "judul": "RAM Bermasalah / Performa Menurun",
+      "penyebab_umum": "Terlalu banyak aplikasi berjalan bersamaan, kapasitas RAM yang tidak lagi mencukupi kebutuhan software masa kini, atau fragmentasi storage.",
+      "solusi": "Cek penggunaan RAM lewat Task Manager, tutup aplikasi yang tidak perlu saat startup, dan pertimbangkan menambah kapasitas RAM. Jika performa tetap lambat, lakukan pengecekan fisik pada keping RAM."
+    }
+  ],
+  "tips_perawatan": [
+    {
+      "judul": "Bersihkan ventilasi secara rutin",
+      "isi": "Bersihkan kisi-kisi ventilasi dan kipas dari debu setiap 2-3 bulan menggunakan compressed air/kuas kecil, terutama jika laptop sering digunakan di tempat berdebu."
+    },
+    {
+      "judul": "Gunakan di permukaan keras dan rata",
+      "isi": "Hindari menggunakan laptop di atas kasur, bantal, atau selimut karena dapat menutup ventilasi udara dan menyebabkan overheat."
+    },
+    {
+      "judul": "Jangan biarkan baterai selalu 100% atau 0%",
+      "isi": "Idealnya jaga level baterai antara 20%-80% untuk memperpanjang usia pakainya. Hindari membiarkan baterai kosong total dalam waktu lama."
+    },
+    {
+      "judul": "Cabut charger setelah baterai penuh",
+      "isi": "Jika sering digunakan sambil di-charge dalam waktu lama, pertimbangkan melepas charger sesekali untuk mengurangi siklus charge berlebih."
+    },
+    {
+      "judul": "Gunakan pelindung keyboard & hindari makan-minum di dekat laptop",
+      "isi": "Cairan yang tumpah adalah salah satu penyebab kerusakan keyboard dan motherboard yang paling sering terjadi."
+    },
+    {
+      "judul": "Update driver dan sistem operasi secara berkala",
+      "isi": "Driver dan OS yang usang bisa menyebabkan berbagai masalah, mulai dari WiFi tidak terdeteksi sampai sistem sering hang."
+    },
+    {
+      "judul": "Backup data secara rutin",
+      "isi": "Gunakan cloud storage atau hard disk eksternal untuk backup berkala, supaya data tetap aman jika suatu saat storage mengalami kerusakan."
+    },
+    {
+      "judul": "Matikan laptop dengan benar",
+      "isi": "Selalu gunakan proses shutdown yang semestinya, hindari mematikan paksa (menahan tombol power) kecuali benar-benar diperlukan, karena berisiko membuat file sistem corrupt."
+    },
+    {
+      "judul": "Gunakan cooling pad untuk pemakaian berat",
+      "isi": "Jika sering menjalankan aplikasi berat (gaming, rendering, coding dengan banyak compiler), cooling pad membantu menjaga suhu laptop tetap stabil."
+    },
+    {
+      "judul": "Jangan menutup laptop saat masih menyala panas",
+      "isi": "Beri jeda beberapa menit setelah pemakaian berat sebelum menutup layar, agar panas sempat keluar dan tidak terjebak di dalam."
+    }
+  ],
+  "faq": [
+    {
+      "q": "Apakah hasil diagnosa dari sistem ini pasti benar?",
+      "a": "Tidak selalu. Sistem ini memberikan rekomendasi awal berdasarkan pola gejala yang cocok dengan basis pengetahuan, dilengkapi tingkat keyakinan (Certainty Factor). Untuk kerusakan yang kompleks, tetap disarankan konsultasi dengan teknisi profesional."
+    },
+    {
+      "q": "Apa itu Tingkat Keyakinan (Certainty Factor)?",
+      "a": "Itu adalah persentase yang menunjukkan seberapa yakin sistem terhadap suatu diagnosa, dihitung dari seberapa yakin Anda terhadap gejala yang dipilih dikombinasikan dengan tingkat kepercayaan pakar terhadap aturan yang digunakan."
+    },
+    {
+      "q": "Kenapa satu gejala bisa menghasilkan lebih dari satu diagnosa?",
+      "a": "Karena dalam dunia nyata, satu gejala memang bisa disebabkan oleh beberapa kemungkinan kerusakan berbeda. Sistem akan menampilkan semua kemungkinan yang cocok, diurutkan dari tingkat keyakinan tertinggi."
+    },
+    {
+      "q": "Apakah saya harus memilih semua gejala yang saya alami?",
+      "a": "Sebaiknya ya. Semakin lengkap dan akurat gejala yang dipilih (beserta tingkat keyakinannya), semakin tepat hasil diagnosa yang diberikan sistem."
+    },
+    {
+      "q": "Apakah data riwayat diagnosa saya tersimpan?",
+      "a": "Ya, setiap sesi diagnosa otomatis tersimpan di menu Riwayat Diagnosa, termasuk gejala yang dipilih dan hasil diagnosanya, agar bisa ditelusuri kembali kapan saja."
+    },
+    {
+      "q": "Bagaimana jika gejala saya tidak ada dalam daftar?",
+      "a": "Coba gunakan fitur Pencarian untuk memastikan gejala tidak tertulis dengan istilah lain. Jika memang belum tercakup, basis pengetahuan sistem ini masih bisa dikembangkan lebih lanjut."
+    },
+    {
+      "q": "Apa bedanya menu 'Pilih Cepat' dengan memilih gejala satu per satu?",
+      "a": "'Pilih Cepat' adalah kumpulan gejala yang sering muncul bersamaan untuk masalah umum tertentu (misalnya 'Overheat'), supaya Anda tidak perlu mencentang satu-satu dari awal. Anda tetap bisa menambah/mengurangi gejala setelahnya."
+    },
+    {
+      "q": "Apakah sistem ini bisa menggantikan teknisi laptop?",
+      "a": "Tidak. Sistem ini dirancang sebagai alat bantu diagnosa awal untuk membantu memahami kemungkinan penyebab kerusakan, bukan pengganti pemeriksaan fisik oleh teknisi profesional."
+    }
+  ]
+}
