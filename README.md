@@ -27,14 +27,14 @@ sistem-pakar-laptop/
 
 ## Fitur
 - **Layout diagnosa dua panel** — daftar gejala di kiri, ringkasan pilihan yang *sticky* di kanan.
-- **Diagnosa gejala** dengan tingkat keyakinan (bukan sekadar centang ya/tidak).
+- **Diagnosa gejala Ya/Tidak** — pengguna mengonfirmasi setiap gejala yang dialami dengan pilihan **Ya** atau **Tidak**.
 - **Pencarian gejala** — kotak cari untuk menyaring daftar gejala yang panjang.
 - **Chips gejala terpilih** — lihat pilihan aktif dan hapus satu per satu tanpa mencari ulang.
 - **Hasil persisten** — hasil diagnosa tetap tampil saat pilihan atau filter diubah.
 - **Mode gelap** — tombol di navigasi, tersimpan di URL (`?dark=1`).
 - **Deep link halaman** — buka langsung ke halaman tertentu, mis. `?page=Diagnosa`.
 - **Pilih Cepat** — preset gejala untuk masalah umum (mis. "Cepat Panas / Kipas Berisik"), tinggal klik lalu disesuaikan lagi kalau perlu.
-- **Certainty Factor (tingkat keyakinan)** — hasil diagnosa ditampilkan sebagai persentase, bukan sekadar ya/tidak (lihat bagian "Certainty Factor" di bawah).
+- **Certainty Factor (tingkat keyakinan)** — hasil diagnosa tetap ditampilkan sebagai persentase berdasarkan `cf_pakar`, meskipun input gejala bersifat biner (lihat bagian "Certainty Factor" di bawah).
 - **Langkah solusi bernomor** — setiap kerusakan punya langkah perbaikan 1, 2, 3, ... yang mudah diikuti.
 - **Riwayat diagnosa** tersimpan di SQLite, lengkap dengan nilai CF tiap gejala & hasil.
 - **Detail riwayat** — tombol Detail membuka dialog berisi gejala + CF, ranking diagnosa, langkah solusi, dan jejak forward chaining.
@@ -64,7 +64,7 @@ Proyek ini disiapkan untuk demo gratis di Streamlit Community Cloud:
   menghapus riwayat yang sama.
 
 ## Cara Kerja Forward Chaining
-1. **Fakta awal** = gejala (kode `G..`) yang dicentang pengguna, disimpan sebagai *working memory*.
+1. **Fakta awal** = gejala (kode `G..`) yang dijawab **Ya** oleh pengguna, disimpan sebagai *working memory*.
 2. Sistem memindai seluruh aturan di `rules.json`. Sebuah aturan **terpicu** jika
    semua kondisi `if`-nya sudah menjadi anggota working memory.
 3. Kesimpulan aturan (`then`) ditambahkan ke working memory sebagai fakta baru —
@@ -83,11 +83,11 @@ Contoh rantai 2 level pada rule base ini:
 → (+ `G14` restart sendiri) → `K06 (Overheating)`.
 
 ## Certainty Factor (Tingkat Keyakinan)
-Selain forward chaining murni (ya/tidak), sistem ini menghitung **tingkat keyakinan** tiap
-diagnosa menggunakan metode Certainty Factor gaya MYCIN (Shortliffe & Buchanan):
+Input gejala bersifat biner, tetapi sistem tetap menghitung **tingkat keyakinan** tiap diagnosa
+menggunakan metode Certainty Factor gaya MYCIN (Shortliffe & Buchanan):
 
-- Setiap gejala yang dipilih diberi nilai CF oleh pengguna: Sedikit yakin (0.4), Cukup yakin (0.6),
-  Yakin (0.8), atau Sangat yakin (1.0).
+- Jawaban **Ya** dihitung sebagai CF pengguna `1.0`; jawaban **Tidak** berarti gejala tidak
+  dimasukkan ke *working memory* (bukan bukti negatif).
 - Setiap aturan punya nilai `cf_pakar` (0.0–1.0) yang mencerminkan seberapa yakin pakar bahwa
   kesimpulan itu benar bila semua gejala premisnya pasti terjadi.
 - Untuk aturan dengan beberapa premis (AND), CF premis = nilai **minimum** dari CF semua premisnya.

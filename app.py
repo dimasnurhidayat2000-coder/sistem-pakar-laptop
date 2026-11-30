@@ -21,15 +21,14 @@ st.set_page_config(
     initial_sidebar_state="collapsed",
 )
 
+YA = "Ya"
 TIDAK = "Tidak"
 OPSI_CF_LABEL = {
-    "Tidak": 0.0,
-    "Sedikit": 0.4,
-    "Cukup": 0.6,
-    "Yakin": 0.8,
-    "Sangat": 1.0,
+    YA: 1.0,
+    TIDAK: 0.0,
 }
-OPSI_PILIH = list(OPSI_CF_LABEL.keys())
+OPSI_PILIH = [YA, TIDAK]
+LABEL_YAKIN_LAMA = {"Sedikit", "Cukup", "Yakin", "Sangat"}
 MENU = ["Beranda", "Diagnosa", "Riwayat", "Panduan", "Tentang"]
 
 halaman_url = st.query_params.get("page")
@@ -62,28 +61,40 @@ def pindah(halaman):
     st.query_params["page"] = halaman
 
 
+def normalisasi_pilihan(nilai):
+    """Ubah nilai lama berbasis skala keyakinan menjadi Ya/Tidak."""
+    if nilai == YA or nilai in LABEL_YAKIN_LAMA:
+        return YA
+    return TIDAK
+
+
 def store_pilihan():
-    """Penyimpanan pilihan gejala {kode: label}. Dipisah dari state widget
+    """Penyimpanan pilihan gejala {kode: "Ya"}. Dipisah dari state widget
     karena Streamlit membuang state widget yang sedang tidak ditampilkan
     (mis. tersaring oleh pencarian), padahal pilihannya harus tetap diingat."""
-    return st.session_state.setdefault("pilihan_gejala", {})
+    pilihan = st.session_state.setdefault("pilihan_gejala", {})
+    bersih = {
+        kode: YA for kode, nilai in pilihan.items() if normalisasi_pilihan(nilai) == YA
+    }
+    pilihan.clear()
+    pilihan.update(bersih)
+    return pilihan
 
 
 def catat_pilihan(kode):
-    nilai = st.session_state.get(f"cf_{kode}") or TIDAK
-    if nilai not in OPSI_CF_LABEL:
-        nilai = TIDAK
-    if nilai == TIDAK:
-        store_pilihan().pop(kode, None)
+    nilai = normalisasi_pilihan(st.session_state.get(f"cf_{kode}"))
+    st.session_state[f"cf_{kode}"] = nilai
+    if nilai == YA:
+        store_pilihan()[kode] = YA
     else:
-        store_pilihan()[kode] = nilai
+        store_pilihan().pop(kode, None)
     st.session_state.pop("preset_pilih", None)
 
 
 def terapkan_pilih_cepat(daftar_gejala_kode):
     for kode in daftar_gejala_kode:
-        store_pilihan()[kode] = "Yakin"
-        st.session_state[f"cf_{kode}"] = "Yakin"
+        store_pilihan()[kode] = YA
+        st.session_state[f"cf_{kode}"] = YA
 
 
 def terapkan_preset():
@@ -119,11 +130,10 @@ def render_gejala(daftar_gejala):
     kolom = st.columns(2, gap="medium")
     for i, g in enumerate(daftar_gejala):
         key = f"cf_{g['kode']}"
-        nilai = store_pilihan().get(g["kode"], TIDAK)
-        if nilai not in OPSI_CF_LABEL:
-            nilai = TIDAK
-        if key not in st.session_state:
-            st.session_state[key] = nilai
+        nilai = normalisasi_pilihan(
+            st.session_state.get(key, store_pilihan().get(g["kode"], TIDAK))
+        )
+        st.session_state[key] = nilai
         with kolom[i % 2]:
             st.pills(
                 g["nama"],
@@ -292,7 +302,8 @@ elif menu == "Diagnosa":
         ui.page_header(
             "Diagnosa",
             "Apa yang dialami laptopmu?",
-            "Pilih gejala yang muncul, tentukan seberapa yakin, lalu jalankan diagnosa. "
+            "Pilih Ya untuk gejala yang benar-benar dialami, lalu jalankan diagnosa. "
+            "Pilihan Tidak berarti gejala tersebut tidak dipakai dalam perhitungan. "
             "Hasil dan langkah solusi akan muncul di bawah.",
         ),
         unsafe_allow_html=True,
@@ -324,9 +335,9 @@ elif menu == "Diagnosa":
         gejala_tampil.append(g)
 
     gejala_cf_dipilih = {
-        kode: OPSI_CF_LABEL[label]
+        kode: OPSI_CF_LABEL[YA]
         for kode, label in store_pilihan().items()
-        if label in OPSI_CF_LABEL and OPSI_CF_LABEL[label] > 0 and kode in gejala_map
+        if normalisasi_pilihan(label) == YA and kode in gejala_map
     }
 
     with st.container(key="diagnosa-grid"):
@@ -562,9 +573,10 @@ else:
         dengan studi kasus mendiagnosis kerusakan laptop berdasarkan gejala yang dipilih pengguna.
 
         **Metode inferensi:** Forward Chaining (penalaran maju berbasis aturan) dikombinasikan
-        dengan **Certainty Factor** (gaya MYCIN) untuk menghitung tingkat keyakinan tiap diagnosa,
-        berdasarkan seberapa yakin pengguna terhadap gejala yang dipilih dan seberapa yakin
-        pakar terhadap aturan yang digunakan.
+        dengan **Certainty Factor** (gaya MYCIN) untuk menghitung tingkat keyakinan tiap diagnosa.
+        Pengguna mengonfirmasi gejala dengan jawaban **Ya/Tidak**; jawaban Ya dihitung sebagai
+        keyakinan pengguna 1.0, sedangkan tingkat keyakinan hasil tetap ditentukan oleh
+        *cf_pakar* pada setiap aturan.
 
         **Arsitektur:**
         - `rules.json`: basis pengetahuan (gejala, kerusakan + langkah solusi, aturan dengan nilai *cf_pakar*, preset "Pilih Cepat").

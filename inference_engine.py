@@ -5,8 +5,8 @@ Sistem Pakar Diagnosa Kerusakan Laptop.
 
 Cara kerja:
 1. Working memory diisi dengan fakta awal = gejala yang dipilih pengguna
-   (kode G..), masing-masing membawa nilai CF (0.0 - 1.0) yang
-   menunjukkan seberapa yakin pengguna gejala itu benar-benar dialami.
+   (kode G..). Antarmuka memakai jawaban biner: "Ya" diubah menjadi CF
+   1.0, sedangkan "Tidak" berarti gejala tidak dimasukkan ke working memory.
 2. Setiap aturan "JIKA p1 AND p2 ... MAKA c" punya nilai cf_pakar, yaitu
    seberapa yakin pakar bahwa kesimpulan itu benar BILA semua premis
    terpenuhi secara pasti.
@@ -31,15 +31,6 @@ import json
 from pathlib import Path
 
 RULES_PATH = Path(__file__).parent / "rules.json"
-
-# Skala keyakinan pengguna saat memilih gejala (gaya MYCIN, hanya sisi positif
-# karena sistem ini tidak menangani bukti negatif "pasti tidak mengalami").
-CF_SCALE = {
-    "Sedikit yakin": 0.4,
-    "Cukup yakin": 0.6,
-    "Yakin": 0.8,
-    "Sangat yakin": 1.0,
-}
 
 
 def load_knowledge_base():
@@ -109,11 +100,11 @@ def diagnosa(gejala_dipilih, kb=None, gejala_cf=None):
     """
     Fungsi utama dipanggil dari UI.
 
-    gejala_dipilih : list kode gejala yang dipilih pengguna
-    gejala_cf      : dict opsional {kode_gejala: cf}. Jika tidak diisi,
-                      semua gejala dianggap CF = 1.0 (pasti dialami) --
-                      ini membuat fungsi tetap backward-compatible untuk
-                      pengujian otomatis (lihat eval/run_eval.py).
+    gejala_dipilih : list kode gejala yang dipilih pengguna (jawaban "Ya")
+    gejala_cf      : dict opsional {kode_gejala: cf}. UI biner mengirim 1.0
+                      untuk setiap gejala berjawaban "Ya". Jika tidak diisi,
+                      semua gejala dianggap CF = 1.0 agar pengujian otomatis
+                      tetap backward-compatible (lihat run_eval.py).
 
     Return dict:
         {
